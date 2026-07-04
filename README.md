@@ -33,3 +33,8 @@ To optimize downstream analytical query performance and enforce enterprise data 
 The presentation layer surfaces an interactive BI executive asset mapped directly to the Unity Catalog serving layer, designed for two critical operational vectors:
 *   ***Corporate Strategy:*** Evaluates fiscal health, inflation exposure, and market expansion indicators to optimize capital allocation.
 *   ***Defense & Intelligence:*** Evaluates macroeconomic threat landscapes and geopolitical stability risks utilizing a custom **Misery Index** matrix.
+### 🟩 Phase 3: Aggregations & Analytical Layer (Gold) - COMPLETED
+*   **Star-Schema Integration:** Successfully joined `fact_sovereign_metrics` and `dim_country` using native Spark SQL to isolate high-value analytical datasets.
+*   **Advanced Windowing Logic:** Engineered dynamic yearly regional baselines for debt-to-GDP percentages to pinpoint regional economic outliers.
+*   **Time-Series Smoothing:** Fabricated moving boundaries (`2 PRECEDING`) to generate 3-year rolling averages for the Misery Index, mitigating short-term inflationary and unemployment spikes for clean visualization.
+*   **Downstream Readiness:** Stored flattened aggregate tables to directly feed the Power BI semantic model and prime feature engineering for Phase 4.
