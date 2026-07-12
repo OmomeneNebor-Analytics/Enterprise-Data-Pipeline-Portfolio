@@ -37,4 +37,29 @@ The presentation layer surfaces an interactive BI executive asset mapped directl
 *   **Star-Schema Integration:** Successfully joined `fact_sovereign_metrics` and `dim_country` using native Spark SQL to isolate high-value analytical datasets.
 *   **Advanced Windowing Logic:** Engineered dynamic yearly regional baselines for debt-to-GDP percentages to pinpoint regional economic outliers.
 *   **Time-Series Smoothing:** Fabricated moving boundaries (`2 PRECEDING`) to generate 3-year rolling averages for the Misery Index, mitigating short-term inflationary and unemployment spikes for clean visualization.
-*   **Downstream Readiness:** Stored flattened aggregate tables to directly feed the Power BI semantic model and prime feature engineering for Phase 4.
+---
+
+## 🚀 Phase 4: Machine Learning Feature Engineering & Guardrails
+
+In this phase, the pipeline was evolved from historical aggregations into a robust, ML-ready feature store (`ml_sovereign_risk_features`) alongside a curated BI layer.
+
+### Key Implementations:
+* **Temporal Feature Engineering:** Built 1-year, 2-year, and 3-year historical lag features for core debt, growth, and inflation metrics using advanced window functions.
+* **Momentum & Delta Tracking:** Calculated year-over-year absolute changes and percentage deltas to capture economic acceleration.
+* **Data-Quality Guardrails:** Implemented a source-level filtering mechanism leveraging the `is_complete_record = 1` quality flag. This programmatically isolates and drops incomplete timelines (e.g., historical gaps for Germany and Japan), safeguarding downstream models from `null` value pollution.
+* **Target Variable Generation:** Engineered predictive forward-looking labels (`target_debt_next_year`, `target_misery_will_increase`) for upcoming model training phases.
+* **BI Consumption Layer:** Formed a curated, flattened 22-column dashboard view (`vw_powerbi_sovereign_dashboard`) combining Phase 2 core data with Phase 4 trend indicators.
+---
+
+## 📊 Phase 5: Consumption & Data Visualization Layer
+
+To translate engineered features into executive insights, a dual-layer BI strategy was deployed:
+
+### 1. Embedded Lakehouse Analytics (Databricks SQL)
+An internal, rapid-response operational dashboard (`Sovereign Debt Risk Analytics`) was built directly over the Gold presentation views. 
+
+* **Executive KPI Tiles:** Dynamic visibility into the latest global macro signals, including Global GDP Growth, Average Debt-to-GDP metrics, and the composite Misery Index.
+* **Interactive Macro Filters:** Enabled multi-dimension slicing across global regions and specific sovereign country cohorts to track localized economic shocks.
+* **Temporal Trend Visuals:** Time-series tracking of long-range debt trajectories across target nations.
+
+![Databricks SQL Dashboard](databricks_sovereign_risk_dashboard.png)
