@@ -1,4 +1,4 @@
-# Omomene Nebor — Enterprise Analytics & Business Transformation Portfolio**.)
+# Omomene Nebor: Enterprise Analytics & Business Transformation Portfolio.)
 
 Welcome to my data and decision-support portfolio. Select either project folder below to explore the architecture, dashboards, datasets, and executive takeaways:
 1. 01_WorldBank_Sovereign_Risk_Pipeline: End-to-end medallion ETL data pipeline, PySpark feature engineering, and sovereign risk dashboard built in Databricks.
