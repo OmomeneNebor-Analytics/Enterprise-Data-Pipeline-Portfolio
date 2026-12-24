@@ -1,0 +1,338 @@
+{
+  "datasets": [
+    {
+      "name": "788b8f87",
+      "displayName": "wa_fn_use_c_hr_employee_attrition",
+      "config": {
+        "version": "1.1",
+        "source": "in_product_learning.default.wa_fn_use_c_hr_employee_attrition",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          },
+          {
+            "displayName": "Attrition Rate",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            },
+            "name": "attrition_rate",
+            "expr": "COUNT(*) FILTER (WHERE `Attrition` = 'Yes') / COUNT(*)",
+            "comment": "Share of employees with Attrition = 'Yes' within each group (leavers / headcount)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "attrition_job_role_pareto",
+      "displayName": "Attrition by Job Role (Pareto)",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT\n  `JobRole`,\n  COUNT(*) AS headcount,\n  SUM(CASE WHEN `Attrition` = 'Yes' THEN 1 ELSE 0 END) AS leavers\nFROM in_product_learning.default.wa_fn_use_c_hr_employee_attrition\nGROUP BY `JobRole`\n",
+        "dimensions": [
+          {
+            "name": "job_role",
+            "expr": "source.`JobRole`",
+            "displayName": "Job Role"
+          },
+          {
+            "displayName": "Cumulative Leaver Share",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            },
+            "name": "cumulative_leaver_share",
+            "expr": "SUM(source.`leavers`) OVER (ORDER BY source.`leavers` DESC, source.`JobRole`) / SUM(source.`leavers`) OVER ()",
+            "comment": "Share of total leavers accounted for by this role and all higher-contributing roles"
+          }
+        ],
+        "measures": [
+          {
+            "name": "leavers",
+            "expr": "SUM(source.`leavers`)",
+            "displayName": "Leavers"
+          },
+          {
+            "name": "headcount",
+            "expr": "SUM(source.`headcount`)",
+            "displayName": "Headcount"
+          },
+          {
+            "displayName": "Attrition Rate",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            },
+            "name": "attrition_rate",
+            "expr": "SUM(source.`leavers`) / SUM(source.`headcount`)",
+            "comment": "Leavers divided by headcount within each group"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "25bb46bf",
+      "displayName": "Executive Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "6d56d01f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "788b8f87",
+                  "fields": [
+                    {
+                      "name": "Department",
+                      "expression": "`Department`"
+                    },
+                    {
+                      "name": "measure(attrition_rate)",
+                      "expression": "MEASURE(`attrition_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Attrition Rate by Department"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Department",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(attrition_rate)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "cc69abf8",
+            "queries": [
+              {
+                "name": "combo_primary_1",
+                "query": {
+                  "datasetName": "attrition_job_role_pareto",
+                  "fields": [
+                    {
+                      "name": "job_role",
+                      "expression": "`job_role`"
+                    },
+                    {
+                      "name": "measure(leavers)",
+                      "expression": "MEASURE(`leavers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "combo_secondary_1",
+                "query": {
+                  "datasetName": "attrition_job_role_pareto",
+                  "fields": [
+                    {
+                      "name": "job_role",
+                      "expression": "`job_role`"
+                    },
+                    {
+                      "name": "cumulative_leaver_share",
+                      "expression": "`cumulative_leaver_share`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Attrition by Job Role (Pareto)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "combo",
+              "encodings": {
+                "x": {
+                  "fieldName": "job_role",
+                  "displayName": "Job Role",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "Laboratory Technician",
+                        "Sales Executive",
+                        "Research Scientist",
+                        "Sales Representative",
+                        "Human Resources",
+                        "Manufacturing Director",
+                        "Healthcare Representative",
+                        "Manager",
+                        "Research Director"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "primary": {
+                    "layers": [
+                      {
+                        "encodings": {
+                          "value": {
+                            "fieldName": "measure(leavers)",
+                            "displayName": "Leavers"
+                          }
+                        },
+                        "visual": "bar",
+                        "queryName": "combo_primary_1"
+                      }
+                    ],
+                    "scale": {
+                      "type": "quantitative"
+                    }
+                  },
+                  "secondary": {
+                    "layers": [
+                      {
+                        "encodings": {
+                          "value": {
+                            "fieldName": "cumulative_leaver_share",
+                            "displayName": "Cumulative % of Leavers"
+                          }
+                        },
+                        "visual": "line",
+                        "queryName": "combo_secondary_1"
+                      }
+                    ],
+                    "scale": {
+                      "type": "quantitative"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "dcc36e23",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "788b8f87",
+                  "fields": [
+                    {
+                      "name": "OverTime",
+                      "expression": "`OverTime`"
+                    },
+                    {
+                      "name": "measure(attrition_rate)",
+                      "expression": "MEASURE(`attrition_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "OverTime",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(attrition_rate)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "40a05ec3",
+      "displayName": "Untitled page 1",
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

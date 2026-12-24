@@ -457,3 +457,4 @@
 # MAGIC * **Catalog**: `default`
 # MAGIC * **Primary Table/View**: `vw_powerbi_sovereign_dashboard`
 # MAGIC * **Mode**: DirectQuery (real-time) or Import (faster)
+
