@@ -1,7 +1,7 @@
 **Workforce Attrition & Retention Decision-Support Case Study (Databricks AI/BI)
 Executive Framing & Business Question**
 
-Core Workforce Question: Where is voluntary attrition concentrating across business units and job roles, why is it happening, what risks are emerging next, and what targeted retention choices give leadership the highest return on investment?
+**Core Workforce Question**: Where is voluntary attrition concentrating across business units and job roles, why is it happening, what risks are emerging next, and what targeted retention choices give leadership the highest return on investment?
 Using the IBM HR Analytics dataset (**1,470 employee records; 237 total leavers; 16.1% enterprise attrition baseline**) in **Databricks AI/BI**, this end-to-end decision-support project pairs **Lean Six Sigma 80/20 Pareto root-cause analysis** with **AI-accelerated analytics (Databricks Assistant / Genie)** to move from raw data to executive action.
 
 1. **What Is Happening (Descriptive Findings)**
