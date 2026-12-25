@@ -51,4 +51,10 @@ To evaluate whether chosen talent strategies achieve their intended outcomes, su
 • **Platform**: Databricks AI/BI Dashboards & Databricks Assistant (Genie)
 • **Analytical Framework**: Lean Six Sigma 80/20 Pareto Root-Cause Analysis, Leading-Indicator Risk Modeling, Executive Decision-Support Storytelling.
 
+**Downstream Executive BI & Process Governance Artifacts**
+• **Executive Power BI Scorecard & Statistical AI Drivers**: Mirrors the upstream Databricks AI/BI lakehouse metrics for wide HRBP and leadership distribution—incorporating Power BI’s governed Key Influencers ML visual (isolating OverTime = Yes at 2.92x exit likelihood without exposing raw PII to external chatbots), interactive department slicing, and Row-Level Security (RLS) readiness.
+• **Current vs. Future State Swimlane Process Map**: Documents the end-to-end operational workflow across HR Business Partners, People Analytics & BI, and Executive Leaders, replacing reactive spreadsheet joins and 14–21 day exit-reporting lags with automated monthly MBR/QBR threshold alerts (reducing reporting cycle time by ~85% and focusing stay interviews on the top 4 Pareto roles).
+
 ![image_1798089276123.png](./image_1798089276123.png "image_1798089276123.png")
+![image_1798170289484.png](./image_1798170289484.png "image_1798170289484.png")
+![image_1798170309770.png](./image_1798170309770.png "image_1798170309770.png")
