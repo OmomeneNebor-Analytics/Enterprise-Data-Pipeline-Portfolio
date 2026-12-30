@@ -56,5 +56,5 @@ To evaluate whether chosen talent strategies achieve their intended outcomes, su
 • **Current vs. Future State Swimlane Process Map**: Documents the end-to-end operational workflow across HR Business Partners, People Analytics & BI, and Executive Leaders, replacing reactive spreadsheet joins and 14–21 day exit-reporting lags with automated monthly MBR/QBR threshold alerts (reducing reporting cycle time by ~85% and focusing stay interviews on the top 4 Pareto roles).
 
 ![image_1798089276123.png](./image_1798089276123.png "image_1798089276123.png")
-![image_1798517355681.png](./image_1798517355681.png "image_1798517355681.png")
+![image_1798610022067.png](./image_1798610022067.png "image_1798610022067.png")
 ![image_1798170309770.png](./image_1798170309770.png "image_1798170309770.png")
